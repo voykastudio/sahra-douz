@@ -1,0 +1,90 @@
+/* Everything that moves. This sheet is on for everybody but those whose device asks for less motion; one tap on the page switches it (see the head of home.html).
+   The scenes are the same everywhere; only what drives them differs: the browser's own scroll timelines (end of this file), or site.js from the scroll position. */
+.gl .hero{height:calc(190*var(--sv))}
+
+@keyframes come{from{transform:scale(var(--z))}to{transform:scale(1)}}
+@keyframes pass{0%{transform:scale(1);animation-timing-function:cubic-bezier(.55,.05,.85,.45)}78%{opacity:1}100%{transform:scale(8);opacity:0;visibility:hidden}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(60%)}}
+.souk{height:calc(300*var(--sv))}
+.souk-pin{position:sticky;top:0;height:calc(100*var(--sv))}
+.souk picture{transform-origin:50% 55.5%;animation:come 1s cubic-bezier(.3,0,.5,1) both}
+.souk .far{--z:.9}.souk .near{--z:.76}
+@media (max-aspect-ratio:4/5){.souk .far{--z:.99}.souk .near{--z:.985}}
+.souk .passage{display:block;animation-name:pass;animation-timing-function:linear;will-change:transform}
+.says li{animation:pop 1s linear both}
+.note{animation:rise 1s var(--out) both}
+
+/* --h: how high the band is; --x: where a scene starts, in bands; --d: how far it all slides; --k: scroll for slide */
+.road{--k:.62;--d:calc(10.268*var(--h) - 100vw);height:calc(100*var(--sv) + var(--k)*var(--d))}
+.road-pin{position:sticky;top:0;height:calc(100*var(--sv))}
+.w1{--x:-1.2;--next:3.167}.w2{--x:3.167;--next:5.534}.w3{--x:5.534;--next:7.901}.w4{--x:7.901;--next:20}
+/* He stands in the middle and the land goes by, so he has gone just as far as it has: --step: metres of one turn of the strip, --round: of a wheel; --high: metres in the height of the band (out there he is a little nearer). */
+.who{--high:5.8;--turns:11;--spins:9;--gone:calc((var(--to) - var(--from))/var(--k))}
+.w1{--step:1.39}.w2{--step:5.172;--round:2.111}.w3{--round:1.822}.w4{--round:2.45}
+@supports (width:calc(1px*tan(atan2(1px,1px)))){.who{--turns:calc(tan(atan2(var(--gone),var(--h)))*var(--high)/var(--step));--spins:calc(tan(atan2(var(--gone),var(--h)))*var(--high)/var(--round))}}
+.ways li{display:contents;--from:calc(var(--k)*((var(--x) - .15)*var(--h) - 50vw));--to:calc(var(--k)*((var(--next) + .33)*var(--h) - 50vw))}
+.ways .w1{--from:0px}.ways .w4{--to:calc(var(--k)*var(--d))}
+@keyframes along{from{transform:translateX(calc(var(--s)*var(--x)*var(--h)))}to{transform:translateX(calc(var(--s)*(var(--x)*var(--h) - var(--d))))}}
+@keyframes stay{0%{opacity:0;transform:translateX(calc(-1*var(--cx) - var(--s)*14vw)) scaleX(var(--s))}9%,91%{opacity:1;transform:translateX(calc(-1*var(--cx))) scaleX(var(--s))}100%{opacity:0;transform:translateX(calc(var(--s)*14vw - var(--cx))) scaleX(var(--s))}}
+@keyframes stay-first{0%,91%{opacity:1;transform:translateX(calc(-1*var(--cx))) scaleX(var(--s))}100%{opacity:0;transform:translateX(calc(var(--s)*14vw - var(--cx))) scaleX(var(--s))}}
+@keyframes stay-last{0%{opacity:0;transform:translateX(calc(-1*var(--cx) - var(--s)*14vw)) scaleX(var(--s))}12%,100%{opacity:1;transform:translateX(calc(-1*var(--cx))) scaleX(var(--s))}}
+@keyframes read{0%{opacity:0;transform:translateY(1.2rem)}12%,86%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-.8rem)}}
+@keyframes read-first{0%,86%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-.8rem)}}
+@keyframes read-last{0%{opacity:0;transform:translateY(1.2rem)}14%,100%{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(1turn)}}
+.road-pin:before{content:"";position:absolute;inset:auto 0 16px;height:var(--h);background:linear-gradient(transparent 52%,#e9c890 60%,#ddb273),url(sky.webp) 50% 100%/cover}
+.scene{position:absolute;bottom:16px;inset-inline-start:0;height:var(--h);min-height:0;overflow:visible;background:none;animation:along 1s linear both;will-change:transform}
+.scene img{width:auto;height:var(--h)}
+.who{--b:var(--h);--y:calc(16px + .041*var(--h));animation:stay 1s linear both}
+.w2 .who,.w3 .who,.w4 .who{--high:5.35;--b:calc(1.085*var(--h));--y:calc(16px + .091*var(--h))}
+.w1 .who picture img,.w2 .who picture img{animation:f24 1s step-end both;animation-iteration-count:var(--turns)}
+.wh img{animation:spin 1s linear both;animation-iteration-count:var(--spins)}
+.w1 .who{animation-name:stay-first}.w4 .who{animation-name:stay-last}
+.ways{display:grid;padding:0 var(--gap);margin-top:.9rem}
+.ways .cap{grid-area:1/1;position:relative;padding:0;animation:read 1s linear both}
+.w1 .cap{animation-name:read-first}.w4 .cap{animation-name:read-last}
+.gauges{display:flex;gap:.7rem;position:absolute;z-index:2;inset-inline-start:var(--gap);bottom:calc(16px + var(--h) - 1.1rem);font-size:.85rem;color:#fff}
+.gauges span{display:flex;align-items:center;gap:.45rem;background:#241a12;border-radius:8px;padding:.15rem .55rem}
+.gauges b{font-weight:400}.gauges i{width:84px;height:9px;border-radius:3px;background:#5bb7e8;transform-origin:0 50%;animation:thirst 1s linear both}
+[dir=rtl] .gauges i{transform-origin:100% 50%}
+.g-energy i{background:#f2b23c;animation-name:hunger}
+@keyframes thirst{0%{transform:scaleX(1)}38%{transform:scaleX(.62)}42%{transform:scaleX(1)}76%{transform:scaleX(.4)}79%{transform:scaleX(.95)}100%{transform:scaleX(.36)}}
+@keyframes hunger{0%{transform:scaleX(.92)}55%{transform:scaleX(.34)}59%{transform:scaleX(1)}100%{transform:scaleX(.55)}}
+.road .kerb{position:absolute;bottom:0;inset-inline-start:0;width:calc(100% + 4*var(--h));animation:kerb 1s linear both}
+@keyframes kerb{to{transform:translateX(calc(var(--s)*-4*var(--h)))}}
+
+/* The jerboa: one turn of the 24 moments is one hop, and one hop is 74.04 % of the cell; both go in the same small steps, so no foot slides. */
+.run{inset-inline-start:0;animation:hop 1s steps(84) both}
+@keyframes hop{from{transform:translateX(calc(var(--s)*-100%)) scaleX(var(--s))}to{transform:translateX(calc(var(--s)*159.14%)) scaleX(var(--s))}}
+.run img{animation:f24 1s step-end 3.5 both}
+@media (min-width:900px){
+  .run{animation-name:hop-6;animation-timing-function:steps(144)}.run img{animation-iteration-count:6}
+  @keyframes hop-6{from{transform:translateX(calc(var(--s)*-100%)) scaleX(var(--s))}to{transform:translateX(calc(var(--s)*344.24%)) scaleX(var(--s))}}
+}
+@keyframes f24{0%{transform:translate(-0%,0%)}4.1667%{transform:translate(-16.6667%,0%)}8.3333%{transform:translate(-33.3333%,0%)}12.5%{transform:translate(-50%,0%)}16.6667%{transform:translate(-66.6667%,0%)}20.8333%{transform:translate(-83.3333%,0%)}25%{transform:translate(-0%,-25%)}29.1667%{transform:translate(-16.6667%,-25%)}33.3333%{transform:translate(-33.3333%,-25%)}37.5%{transform:translate(-50%,-25%)}41.6667%{transform:translate(-66.6667%,-25%)}45.8333%{transform:translate(-83.3333%,-25%)}50%{transform:translate(-0%,-50%)}54.1667%{transform:translate(-16.6667%,-50%)}58.3333%{transform:translate(-33.3333%,-50%)}62.5%{transform:translate(-50%,-50%)}66.6667%{transform:translate(-66.6667%,-50%)}70.8333%{transform:translate(-83.3333%,-50%)}75%{transform:translate(-0%,-75%)}79.1667%{transform:translate(-16.6667%,-75%)}83.3333%{transform:translate(-33.3333%,-75%)}87.5%{transform:translate(-50%,-75%)}91.6667%{transform:translate(-66.6667%,-75%)}95.8333%{transform:translate(-83.3333%,-75%)}100%{transform:none}}
+
+.saying blockquote{animation:step 1s linear both}
+@keyframes step{from{transform:translateX(calc(var(--s)*-5vw))}to{transform:translateX(calc(var(--s)*5vw))}}
+
+.leaves.turns .leaf>div{animation:leaf 1s linear both paused;animation-delay:calc(var(--v,.5)*-1s)}
+@keyframes leaf{0%{transform:rotateY(calc(var(--s)*-58deg)) scale(.86);transform-origin:calc(50% - var(--s)*50%) 50%}40%{transform:none;transform-origin:calc(50% - var(--s)*50%) 50%}60%{transform:none;transform-origin:calc(50% + var(--s)*50%) 50%}100%{transform:rotateY(calc(var(--s)*58deg)) scale(.86);transform-origin:calc(50% + var(--s)*50%) 50%}}
+
+/* ---------------- driver one: the browser itself. The same ranges stand in site.js for driver two: change both */
+@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
+  .souk{view-timeline:--souk block}.road{view-timeline:--road block}.hop{view-timeline:--hop block}.saying{view-timeline:--say block}
+  .souk picture{animation-timeline:--souk;animation-range:contain 0% contain 60%}
+  .souk .passage{animation-range:contain 0% contain 66%}
+  .says li{animation-timeline:--souk;animation-range:contain 62% contain 70%}
+  .says li:nth-child(2){animation-range:contain 70% contain 78%}.says li:nth-child(3){animation-range:contain 78% contain 86%}
+  .note{animation-timeline:--souk;animation-range:contain 56% contain 72%}
+  .scene,.gauges i,.road .kerb{animation-timeline:--road;animation-range:contain 0% contain 100%}
+  .who,.who img{animation-timeline:--road;animation-range:contain var(--from) contain var(--to)}
+  .ways .cap{animation-timeline:--road;animation-range:contain var(--from) contain calc(var(--to) - var(--k)*.3*var(--h))}
+  .run,.run img{animation-timeline:--hop;animation-range:entry 40% exit 100%}
+  .saying blockquote{animation-timeline:--say}
+}
+/* ---------------- driver two: site.js winds these by hand */
+@supports not ((animation-timeline:view()) and (animation-range:contain 0% contain 100%)){
+  .souk picture,.says li,.note,.scene,.gauges i,.road .kerb,.who,.who img,.ways .cap,.run,.run img,.saying blockquote{animation-play-state:paused}
+}

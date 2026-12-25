@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahra Douz · 404</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:2rem;padding:2rem 1.2rem;text-align:center;color:#f1e4c4;font:1.15rem/1.65 "Noto Naskh Arabic","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;background:radial-gradient(2px 2px at 15% 14%,#fff8e0,transparent),radial-gradient(1.5px 1.5px at 38% 27%,#fff8e0,transparent),radial-gradient(2px 2px at 66% 11%,#fff8e0,transparent),radial-gradient(1.5px 1.5px at 84% 32%,#fff8e0,transparent),linear-gradient(#0b1526,#1c3154 55%,#4a6180 72%,#4a3f42 72%,#221d26)}
+.star{width:74px;height:74px;background:#fff3cf;clip-path:polygon(50% 0,54.5% 39%,68% 32%,61% 45.5%,100% 50%,61% 54.5%,68% 68%,54.5% 61%,50% 100%,45.5% 61%,32% 68%,39% 54.5%,0 50%,39% 45.5%,32% 32%,45.5% 39%)}
+.name{width:min(70vw,22rem);fill:none;stroke:#efe0bd;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+div{display:grid;gap:1.4rem}h2{font-size:1.5rem;font-weight:400}
+a{display:inline-block;margin-top:.5rem;padding:.7rem 1.5rem;border-radius:12px;background:#b04a26;color:#fff8e8;text-decoration:none}
+a:focus-visible{outline:3px solid #f2b23c;outline-offset:3px}
+</style>
+</head>
+<body>
+<span class="star"></span>
+<svg class="name wide" viewBox="0 0 530 110" aria-hidden="true"><g transform="translate(6 0)"><path d="M46 34C40 18 8 18 8 39C8 60 48 56 48 79C48 104 12 105 3 87"/></g><g transform="translate(62 0)"><path d="M42 63C34 45 4 48 4 76C4 104 35 105 42 76L43 53L43 90C43 98 47 101 53 98"/></g><g transform="translate(119 0)"><path d="M6 10L6 100M6 74C10 48 42 44 42 72L42 100"/></g><g transform="translate(171 0)"><path d="M6 52L6 100M6 74C9 57 21 49 34 54"/></g><g transform="translate(210 0)"><path d="M42 63C34 45 4 48 4 76C4 104 35 105 42 76L43 53L43 90C43 98 47 101 53 98"/></g><g transform="translate(293 0)"><path d="M9 22L9 99M2 23C62 12 76 99 3 100"/></g><g transform="translate(362 0)"><path d="M28 51C-3 51 -3 101 28 101C59 101 59 51 28 51Z"/></g><g transform="translate(423 0)"><path d="M5 52L5 78C5 106 39 105 42 78L42 52L42 90C42 98 46 101 52 98"/></g><g transform="translate(480 0)"><path d="M6 54L42 54L4 100L45 100"/></g></svg>
+<div>
+<section lang="ar" dir="rtl"><h2>ضعت؟</h2><p>الصفحة هاذي غطّاتها الرملة. تبّع النجمة وارجع للسوق.</p><a data-to="" href="/sahra-douz/">ارجع للسوق</a></section>
+<section lang="fr" dir="ltr" hidden><h2>Perdu ?</h2><p>Le sable a recouvert cette page. Suis l’étoile et reviens au souk.</p><a data-to="fr/" href="/sahra-douz/fr/">Revenir au souk</a></section>
+<section lang="en" dir="ltr" hidden><h2>Lost?</h2><p>The sand has covered this page. Follow the star back to the souk.</p><a data-to="en/" href="/sahra-douz/en/">Back to the souk</a></section>
+</div>
+<script>
+// on github.io the site lives in the first folder; on a domain of its own, at the root
+(() => { const root = /github\.io$|^127\.|^localhost$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+  const in_ = (location.pathname.match(/\/(fr|en)(\/|$)/) || [])[1] || 'ar';
+  document.querySelectorAll('section').forEach(s => { s.hidden = s.lang !== in_; s.lastElementChild.href = root + s.lastElementChild.dataset.to; });
+  document.documentElement.lang = in_; document.documentElement.dir = in_ === 'ar' ? 'rtl' : 'ltr'; })();
+</script>
+</body>
+</html>

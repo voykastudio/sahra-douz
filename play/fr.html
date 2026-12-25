@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Jouer à Sahra Douz</title>
+<meta name="description" content="Tu arrives au souk de Douz les mains vides. Tu portes des caisses, tu achètes, tu vends, et tu vas chaque fois plus loin dans le sable. Jeu 3D gratuit, sur Android et dans le navigateur.">
+<meta name="theme-color" content="#0f1c33">
+<meta property="og:title" content="Jouer à Sahra Douz">
+<meta property="og:description" content="Tu arrives au souk de Douz les mains vides. Tu portes des caisses, tu achètes, tu vends, et tu vas chaque fois plus loin dans le sable. Jeu 3D gratuit, sur Android et dans le navigateur.">
+<meta property="og:image" content="https://voykastudio.github.io/sahra-douz/assets/og.jpg">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/play.css">
+<script>for(const k of['pagereveal','pageswap'])addEventListener(k,e=>{const v=e.viewTransition;if(v)for(const q of[v.ready,v.finished,v.updateCallbackDone])q&&q.catch(()=>{})})</script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<main id="gate" data-almost="On arrive. Le souk ouvre dans un instant." data-load="La caravane est en route..." data-fail="Le jeu n’a pas pu s’ouvrir dans ce navigateur. Essaie un autre navigateur, ou la version Android.">
+  <a class="back" href="../fr/">Retour au site</a>
+  <h1><span class="vh">Jouer à Sahra Douz</span><svg class="name wide" viewBox="0 0 530 110" aria-hidden="true"><g transform="translate(6 0)"><path d="M46 34C40 18 8 18 8 39C8 60 48 56 48 79C48 104 12 105 3 87"/></g><g transform="translate(62 0)"><path d="M42 63C34 45 4 48 4 76C4 104 35 105 42 76L43 53L43 90C43 98 47 101 53 98"/></g><g transform="translate(119 0)"><path d="M6 10L6 100M6 74C10 48 42 44 42 72L42 100"/></g><g transform="translate(171 0)"><path d="M6 52L6 100M6 74C9 57 21 49 34 54"/></g><g transform="translate(210 0)"><path d="M42 63C34 45 4 48 4 76C4 104 35 105 42 76L43 53L43 90C43 98 47 101 53 98"/></g><g transform="translate(293 0)"><path d="M9 22L9 99M2 23C62 12 76 99 3 100"/></g><g transform="translate(362 0)"><path d="M28 51C-3 51 -3 101 28 101C59 101 59 51 28 51Z"/></g><g transform="translate(423 0)"><path d="M5 52L5 78C5 106 39 105 42 78L42 52L42 90C42 98 46 101 52 98"/></g><g transform="translate(480 0)"><path d="M6 54L42 54L4 100L45 100"/></g></svg></h1>
+  <div class="way" aria-hidden="true"><i class="stars"></i><i class="walkers"></i><b></b></div>
+  <p id="say" role="status">Le jeu se charge dans le navigateur : entre 17 et 40 Mo la première fois. Pour l’instant, il parle l’arabe de Douz.</p>
+  <progress id="bar" max="100" value="0" aria-label="La caravane est en route..." hidden></progress>
+  <button id="start" type="button">Charger le jeu</button>
+  <a id="get" href="../download/SahraDouz-0.7.0.apk" download hidden>Télécharger pour Android</a>
+  <p class="turn">Tourne ton téléphone à l’horizontale, c’est mieux pour jouer.</p>
+</main>
+<noscript><p style="position:relative;z-index:3;padding:1rem">Le jeu n’a pas pu s’ouvrir dans ce navigateur. Essaie un autre navigateur, ou la version Android.</p></noscript>
+<script src="../assets/play.js" defer></script>
+</body>
+</html>
